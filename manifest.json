@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "AI MCQ Dot Solver",
+  "version": "1.0.0",
+  "description": "Detects MCQs on any page and marks options with colored dots using an AI API.",
+  "permissions": ["activeTab", "scripting", "storage", "commands"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Solve MCQ"
+  },
+  "commands": {
+    "solve-mcq": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S"
+      },
+      "description": "Solve current MCQ"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
